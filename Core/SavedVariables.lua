@@ -588,7 +588,7 @@ class "SavedVariables" (function(_ENV)
     local profileUsed = private__GetSpecDB().__profileUsed
 
     local old = PROFILE_SELECTED or "__global"
-    local new = profile_used or "__global"
+    local new = profileUsed or "__global"
 
     if old ~= new then 
       hasChanged = true 

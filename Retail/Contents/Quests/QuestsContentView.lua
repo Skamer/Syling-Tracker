@@ -109,8 +109,6 @@ class "QuestsContentView"(function(_ENV)
   end
 
   function OnExpand(self)
-    Style[self].FilterBar.visible = true
-
     if self:GetPropertyChild("Quests") then 
       Style[self].Quests.visible = true 
     end
@@ -121,8 +119,6 @@ class "QuestsContentView"(function(_ENV)
   end
 
   function OnCollapse(self)
-    Style[self].FilterBar.visible = false
-
     if self:GetPropertyChild("Quests") then 
       Style[self].Quests.visible = false
     end
@@ -357,6 +353,14 @@ GenerateUISettings("quests", "content")
 -------------------------------------------------------------------------------
 --                              Observables                                  --
 -------------------------------------------------------------------------------
+function FromFilterBarVisible()
+  return FromUIProperty("Expanded")
+    :CombineLatest(FromUISetting("quests.showFilters"))
+    :Map(function(expanded, enableFilters)
+      return expanded and enableFilters
+    end)
+end
+
 function FromFilterBarLocation()
   return FromUISettings("quests.showHeader"):Map(function(showHeader)
     if showHeader then
@@ -447,7 +451,7 @@ Style.UpdateSkin("Default", {
     },
 
     FilterBar = {
-      visible                         = FromUISetting("quests.showFilters"),
+      visible                         = FromFilterBarVisible(),
       elementType                     = QuestsContentFilterBarItem,
       elementHeight                   = 24,
       elementWidth                    = 24,

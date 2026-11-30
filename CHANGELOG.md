@@ -1,4 +1,17 @@
-# 2.14.5
+# 2.14.6
+
+###### FIXES
+
+- Fixed a typo in SavedVariables. ([ticket #242](https://github.com/Skamer/Syling-Tracker/issues/242))
+- Fixed an issue where the filter bar wasn't hidden when collapsing the quest content.
+
+##### Forever
+
+- The filter bar option is now available in Forever;
+
+---
+
+## 2.14.5
 
 ##### Forever
 
