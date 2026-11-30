@@ -60,7 +60,7 @@ class "SettingDefinitions.Quests" (function(_ENV)
       Style[questNewRemoveOnProgressCheckBox].marginLeft = 20
     end
 
-    if IsRetail() then 
+    if IsRetail() or IsForever() then 
       local showFilters = Widgets.SettingsCheckBox.Acquire(false, self)
       showFilters:SetID(60)
       showFilters:SetLabel(L.SHOW_FILTERS)
