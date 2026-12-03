@@ -49,7 +49,7 @@ __Async__() function SylingTracker_OPEN_OPTIONS()
     _M:CreateTrackerEntries(panel)
 
     -- Contents entries
-    if not IsVanilla() then 
+    if not IsVanilla() and not IsForever() then 
       panel:AddCategoryEntry({ text = L.AUTO_QUESTS, value = SettingDefinitions.AutoQuests}, "contents")
     end
     panel:AddCategoryEntry({ text = L.QUESTS, value = SettingDefinitions.Quests}, "contents")
@@ -60,7 +60,7 @@ __Async__() function SylingTracker_OPEN_OPTIONS()
       -- panel:AddCategoryEntry({ text = "Bonus objectives"}, "contents")
     end
 
-    if not IsVanilla() then
+    if not IsVanilla() and not IsForever() then
       panel:AddCategoryEntry({ text = L.SCENARIO, value = SettingDefinitions.Scenario}, "contents")
     end
 
@@ -68,13 +68,17 @@ __Async__() function SylingTracker_OPEN_OPTIONS()
       panel:AddCategoryEntry({ text = L.KEYSTONE, value = SettingDefinitions.Keystone}, "contents")
     end
 
-    if not IsVanilla() then 
+    if not IsVanilla() and not IsForever() then
       panel:AddCategoryEntry({ text = L.DUNGEON, value = SettingDefinitions.Dungeon}, "contents")
       panel:AddCategoryEntry({ text = L.ACHIEVEMENTS, value = SettingDefinitions.Achievements}, "contents")
     end
 
-    if IsRetail() then 
+
+    if IsRetail() or IsForever() then 
       panel:AddCategoryEntry({ text = L.PROFESSION, value = SettingDefinitions.Profession}, "contents")
+    end
+
+    if IsRetail() then 
       panel:AddCategoryEntry({ text = L.ACTIVITIES, value = SettingDefinitions.Activities}, "contents")
       panel:AddCategoryEntry({ text = L.ENDEAVORS, value = SettingDefinitions.Endeavors}, "contents")
       panel:AddCategoryEntry({ text = L.COLLECTIONS, value = SettingDefinitions.Collections}, "contents")

@@ -8,6 +8,11 @@
   <Script file="Quests\QuestCategoryView.lua" />
   <Script file="Quests\QuestsContentView.lua" />
   <Script file="Quests\Quests.lua" />
+  <!-- Profession Recipes -->
+  <Script file="ProfessionRecipes\ProfessionRecipesData.lua" />
+  <Script file="ProfessionRecipes\ProfessionRecipeView.lua"/>
+  <Script file="ProfessionRecipes\ProfessionRecipesContentView.lua"/>
+  <Script file="ProfessionRecipes\ProfessionRecipes.lua" />
   <!-- Contents Loading -->
   <Script file="Contents.lua" />
 </Ui>

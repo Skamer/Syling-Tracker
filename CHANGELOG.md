@@ -1,4 +1,13 @@
-# 2.14.6
+# 2.14.7
+
+##### Forever
+
+- Removed options that are not relevant to Forever.
+- Added support for profession recipes.
+
+---
+
+## 2.14.6
 
 ###### FIXES
 
@@ -7,7 +16,7 @@
 
 ##### Forever
 
-- The filter bar option is now available in Forever;
+- The filter bar option is now available in Forever.
 
 ---
 
